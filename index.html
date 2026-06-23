@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTP BuildConnect — Maquettes V2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system.css">
+<style>
+  body{background:radial-gradient(circle at 30% -10%,#1e3a8a,#0f172a 65%);min-height:100vh;display:grid;place-items:center;padding:40px 20px;color:#fff}
+  .wrap{max-width:880px;text-align:center}
+  .brand{display:inline-flex;align-items:center;gap:.6rem;font-family:'Outfit';font-weight:800;font-size:2rem;color:#fff}
+  .brand .logo{width:52px;height:52px;border-radius:15px;background:#2563eb;display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,99,235,.5)}
+  .brand b{color:#60a5fa}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+  .pick{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:40px 32px;text-decoration:none;color:#fff;transition:.25s;backdrop-filter:blur(8px)}
+  .pick:hover{transform:translateY(-6px);background:rgba(255,255,255,.1);border-color:#60a5fa}
+  .pick .ic{width:80px;height:80px;border-radius:22px;background:rgba(37,99,235,.25);display:grid;place-items:center;margin:0 auto 20px;font-size:2.4rem}
+  .pick h3{color:#fff;font-size:1.4rem}
+  .pick p{color:#cbd5e1;font-size:.9rem;margin-top:8px}
+  .pick .go{display:inline-flex;align-items:center;gap:.4rem;margin-top:18px;color:#60a5fa;font-weight:600;font-size:.9rem}
+  @media(max-width:680px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="logo"><svg style="width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M14 7l4 4M3 21l7-7M14.5 5.5l4 4 2.5-2.5-4-4z"/><path d="M11 8l3 3-7 7-3-3z"/></svg></span>Build<b>Connect</b></div>
+  <p style="color:#cbd5e1;margin-top:14px;font-size:1.05rem">Maquettes haute-fidélité — Version 2 · Identité bleue</p>
+  <p style="color:#64748b;font-size:.85rem">Plateforme de mise en relation — Professionnels du bâtiment</p>
+  <div class="cards">
+    <a class="pick" href="web.html"><div class="ic">🖥️</div><h3>Version Web</h3><p>9 écrans navigables : accueil, recherche &amp; carte, profil pro, inscription KYC, abonnements, tableau de bord, messagerie, blog, back-office admin.</p><span class="go">Ouvrir la maquette web →</span></a>
+    <a class="pick" href="mobile.html"><div class="ic">📱</div><h3>Version Mobile</h3><p>8 écrans (Flutter iOS/Android) : onboarding, accueil, recherche, profil, messagerie, conversation, tableau de bord, abonnement Mobile Money.</p><span class="go">Ouvrir la maquette mobile →</span></a>
+  </div>
+  <p style="color:#475569;font-size:.8rem;margin-top:40px">BTP BuildConnect · © 2026 · Conforme au CDC V2 &amp; aux spécifications techniques V1</p>
+</div>
+</body>
+</html>

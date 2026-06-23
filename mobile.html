@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BTP BuildConnect — Maquette Mobile V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system.css" />
+<style>
+  body{background:radial-gradient(circle at 20% 0%, #1e3a8a, #0f172a 60%);min-height:100vh;color:#fff}
+  .showroom-head{text-align:center;padding:48px 20px 8px}
+  .showroom-head .brand{justify-content:center;color:#fff;font-size:1.6rem}
+  .showroom-head .brand .logo{width:44px;height:44px}
+  .showroom-head .brand b{color:#60a5fa}
+  .showroom-head p{color:#cbd5e1;max-width:560px;margin:.8rem auto 0}
+  .tag-row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+  .tag-row .badge{background:rgba(255,255,255,.1);color:#dbeafe}
+
+  .gallery-wrap{display:flex;flex-wrap:wrap;gap:48px 40px;justify-content:center;padding:56px 24px 80px;align-items:flex-start}
+  .device-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .device-label{color:#cbd5e1;font-weight:600;font-size:.92rem}
+  .device-label small{display:block;color:#64748b;font-weight:400}
+
+  /* ===== Cadre téléphone ===== */
+  .phone{width:300px;height:640px;background:#0b1220;border-radius:42px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.5), inset 0 0 0 2px #1e293b;position:relative}
+  .screen{width:100%;height:100%;background:var(--bg);border-radius:32px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:130px;height:26px;background:#0b1220;border-radius:0 0 16px 16px;z-index:30}
+  .statusbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:.72rem;font-weight:600;color:var(--ink-800);flex:none}
+  .scroll{flex:1;overflow:auto}
+  .scroll::-webkit-scrollbar{width:0}
+
+  /* App header */
+  .m-head{padding:6px 16px 14px;display:flex;align-items:center;justify-content:space-between}
+  .m-head .hello small{color:var(--muted);font-size:.72rem}
+  .m-head .hello b{font-family:'Outfit';font-size:1.1rem;color:var(--ink-800)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-800);position:relative}
+  .icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid #fff}
+
+  .m-pad{padding:0 16px}
+  .m-search{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;color:var(--muted);font-size:.85rem}
+  .m-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .m-cat{text-align:center}
+  .m-cat .ico{width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue-600);margin:0 auto 5px}
+  .m-cat span{font-size:.68rem;color:var(--text)}
+  .m-section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+  .m-section-title b{font-family:'Outfit';font-size:1rem;color:var(--ink-800)}
+  .m-section-title a{font-size:.75rem;color:var(--blue-600);font-weight:600}
+
+  .m-pro{display:flex;gap:.7rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.7rem;margin-bottom:10px}
+  .m-pro img{width:54px;height:54px;border-radius:13px;object-fit:cover;flex:none}
+  .m-pro .info{flex:1;min-width:0}
+  .m-pro h5{font-size:.9rem}
+  .m-pro .meta{font-size:.72rem;color:var(--muted)}
+
+  /* Bottom nav */
+  .m-nav{flex:none;height:62px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:4px}
+  .m-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:.62rem}
+  .m-nav a.active{color:var(--blue-600)}
+  .m-nav .fab{width:50px;height:50px;border-radius:50%;background:var(--blue-600);color:#fff;display:grid;place-items:center;margin-top:-22px;box-shadow:0 10px 20px rgba(37,99,235,.4);border:4px solid var(--bg)}
+
+  /* Profil mobile */
+  .m-prof-cover{height:120px;position:relative}
+  .m-prof-av{width:84px;height:84px;border-radius:22px;border:4px solid #fff;object-fit:cover;position:absolute;left:16px;bottom:-40px;box-shadow:var(--sh-md)}
+  .m-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+  .m-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .m-gallery img{aspect-ratio:1;object-fit:cover;border-radius:10px}
+  .m-sticky-cta{flex:none;padding:10px 16px;background:#fff;border-top:1px solid var(--line);display:flex;gap:.5rem}
+
+  /* Messages */
+  .m-conv{display:flex;gap:.7rem;padding:.8rem 16px;border-bottom:1px solid var(--line);background:#fff}
+  .m-conv .av{width:46px;height:46px;border-radius:50%}
+  .m-conv .tx{flex:1;min-width:0}
+  .m-conv .tx p{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-unread{width:18px;height:18px;border-radius:50%;background:var(--blue-600);color:#fff;font-size:.62rem;display:grid;place-items:center}
+
+  /* Thread */
+  .m-bubbles{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:.5rem;background:var(--bg)}
+  .m-bub{max-width:78%;padding:.6rem .8rem;border-radius:14px;font-size:.8rem}
+  .m-bub.in{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .m-bub.out{background:var(--blue-600);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .m-composer{flex:none;padding:8px 12px;border-top:1px solid var(--line);display:flex;gap:.4rem;align-items:center;background:#fff}
+  .m-composer input{flex:1;border:1px solid var(--line);border-radius:20px;padding:.55rem .9rem;font-size:.8rem}
+
+  /* Dashboard mobile */
+  .m-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .m-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem}
+  .m-stat .n{font-family:'Outfit';font-weight:800;font-size:1.4rem;color:var(--ink-800)}
+  .m-stat small{color:var(--muted);font-size:.7rem}
+
+  /* Abonnement mobile */
+  .m-plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:10px}
+  .m-plan.pop{border:2px solid var(--blue-600)}
+  .m-plan .amt{font-family:'Outfit';font-weight:800;font-size:1.4rem;color:var(--ink-800)}
+  .pay-opt{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;background:#fff;margin-bottom:8px;font-size:.82rem;font-weight:600}
+  .pay-logo{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:.62rem;font-weight:700}
+
+  /* Onboarding */
+  .ob{height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--blue-600),var(--blue-700));color:#fff;padding:0}
+  .ob .top{flex:1;display:grid;place-items:center}
+  .ob .logo-big{width:96px;height:96px;border-radius:28px;background:rgba(255,255,255,.15);display:grid;place-items:center;backdrop-filter:blur(6px)}
+  .ob .sheet{background:#fff;border-radius:28px 28px 0 0;padding:28px 22px 24px;color:var(--text)}
+  .dots{display:flex;gap:6px;justify-content:center;margin:14px 0}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .dots i.on{width:20px;background:var(--blue-600);border-radius:9px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="i-search"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></g>
+  <g id="i-pin"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></g>
+  <g id="i-bell"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></g>
+  <g id="i-chat"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.7-.8L3 21l1.9-5.3A8.4 8.4 0 1 1 21 11.5z"/></g>
+  <g id="i-home"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></g>
+  <g id="i-heart"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.8a5 5 0 0 0 0-6.6z"/></g>
+  <g id="i-user"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></g>
+  <g id="i-grid"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+  <g id="i-hammer"><path d="M14 7l4 4M3 21l7-7M14.5 5.5l4 4 2.5-2.5-4-4z"/><path d="M11 8l3 3-7 7-3-3z"/></g>
+  <g id="i-bolt"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g>
+  <g id="i-wrench"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12 12 21a3 3 0 0 1-4-4l9-9z"/></g>
+  <g id="i-brush"><path d="M9.5 14.5 3 21M14 4l6 6-7 4-3-3z"/></g>
+  <g id="i-ruler"><path d="M3 7l14 14 4-4L7 3z"/><path d="M7 7l2 2M11 7l2 2M11 11l2 2"/></g>
+  <g id="i-tile"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></g>
+  <g id="i-badge"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-1 2.9 1 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8-2.6-1.6 1-2.9-1-2.9 2.6-1.6 1-2.8 3 .2z"/><path d="M9 12l2 2 4-4"/></g>
+  <g id="i-check"><path d="M20 6L9 17l-5-5"/></g>
+  <g id="i-send"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></g>
+  <g id="i-clip"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L13 5a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.6 1.6 0 0 1-2.3-2.3l7.8-7.8"/></g>
+  <g id="i-back"><path d="M19 12H5M11 18l-6-6 6-6"/></g>
+  <g id="i-eye"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></g>
+  <g id="i-star"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></g>
+</defs></svg>
+
+<div class="showroom-head">
+  <div class="brand"><span class="logo" style="border-radius:12px;background:#2563eb;display:grid;place-items:center"><svg class="svg" style="stroke:#fff;width:24px"><use href="#i-hammer"/></svg></span>Build<b>Connect</b></div>
+  <p>Application mobile (Flutter — iOS &amp; Android, F17). Mêmes fonctionnalités que le web, optimisées pour une utilisation sur le terrain.</p>
+  <div class="tag-row">
+    <span class="badge">Onboarding</span><span class="badge">Accueil</span><span class="badge">Recherche</span><span class="badge">Profil pro</span><span class="badge">Messagerie</span><span class="badge">Tableau de bord</span><span class="badge">Abonnement</span>
+  </div>
+</div>
+
+<div class="gallery-wrap">
+
+  <!-- 1. ONBOARDING -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen"><div class="ob">
+      <div class="top">
+        <div style="text-align:center">
+          <div class="logo-big"><svg class="svg" style="stroke:#fff;width:46px"><use href="#i-hammer"/></svg></div>
+          <h2 style="color:#fff;margin-top:20px">BuildConnect</h2>
+          <p style="color:#dbeafe;font-size:.85rem;margin-top:6px">Le bâtiment, en confiance</p>
+        </div>
+      </div>
+      <div class="sheet">
+        <h3>Trouvez le bon professionnel près de chez vous</h3>
+        <p style="font-size:.85rem;margin-top:8px">Des techniciens qualifiés, vérifiés et géolocalisés. Comparez et contactez en quelques clics.</p>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <button class="btn btn-primary btn-block">Commencer</button>
+        <button class="btn btn-block" style="color:var(--blue-600);margin-top:8px">J'ai déjà un compte</button>
+      </div>
+    </div></div></div>
+    <div class="device-label">1 · Onboarding <small>Splash &amp; intro</small></div>
+  </div>
+
+  <!-- 2. ACCUEIL -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="m-head">
+        <div class="hello"><small>Bonjour 👋</small><br><b>Que recherchez-vous ?</b></div>
+        <div class="icon-btn"><svg class="svg"><use href="#i-bell"/></svg><span class="dot"></span></div>
+      </div>
+      <div class="scroll">
+        <div class="m-pad">
+          <div class="m-search"><svg class="svg" style="width:18px"><use href="#i-search"/></svg> Rechercher un professionnel...</div>
+          <div class="m-section-title" style="margin-top:14px"><b>Catégories</b><a>Tout voir</a></div>
+          <div class="m-cats">
+            <div class="m-cat"><div class="ico"><svg class="svg"><use href="#i-hammer"/></svg></div><span>Maçonnerie</span></div>
+            <div class="m-cat"><div class="ico"><svg class="svg"><use href="#i-bolt"/></svg></div><span>Électricité</span></div>
+            <div class="m-cat"><div class="ico"><svg class="svg"><use href="#i-wrench"/></svg></div><span>Plomberie</span></div>
+            <div class="m-cat"><div class="ico"><svg class="svg"><use href="#i-brush"/></svg></div><span>Peinture</span></div>
+          </div>
+          <div class="m-section-title"><b>Près de vous</b><a>Voir tout</a></div>
+          <div class="m-pro"><img class="ph" src="https://picsum.photos/seed/jeanpaul/100"><div class="info"><div class="row between center"><h5>Jean-Paul M.</h5><span class="badge verified" style="padding:.15rem .35rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta">Maçonnerie · Yaoundé · 1,2 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.75rem">★★★★★</span> <b style="font-size:.78rem">4.8</b> <span class="badge dispo" style="font-size:.6rem">Dispo</span></div></div></div>
+          <div class="m-pro"><img class="ph" src="https://picsum.photos/seed/martin/100"><div class="info"><div class="row between center"><h5>Martin T.</h5><span class="badge verified" style="padding:.15rem .35rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta">Électricité · Yaoundé · 2,5 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.75rem">★★★★★</span> <b style="font-size:.78rem">4.6</b> <span class="badge dispo" style="font-size:.6rem">Dispo</span></div></div></div>
+          <div class="m-pro"><img class="ph" src="https://picsum.photos/seed/sophie/100"><div class="info"><div class="row between center"><h5>Sophie F.</h5><span class="badge verified" style="padding:.15rem .35rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta">Plomberie · Douala · 3,1 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.75rem">★★★★★</span> <b style="font-size:.78rem">4.9</b> <span class="badge occupe" style="font-size:.6rem">Occupé</span></div></div></div>
+        </div>
+        <div style="height:12px"></div>
+      </div>
+      <div class="m-nav">
+        <a class="active"><svg class="svg" style="width:22px"><use href="#i-home"/></svg>Accueil</a>
+        <a><svg class="svg" style="width:22px"><use href="#i-search"/></svg>Recherche</a>
+        <a class="fab"><svg class="svg" style="width:24px;stroke:#fff"><use href="#i-heart"/></svg></a>
+        <a><svg class="svg" style="width:22px"><use href="#i-chat"/></svg>Messages</a>
+        <a><svg class="svg" style="width:22px"><use href="#i-user"/></svg>Profil</a>
+      </div>
+    </div></div>
+    <div class="device-label">2 · Accueil <small>Recherche &amp; catégories</small></div>
+  </div>
+
+  <!-- 3. RECHERCHE / RÉSULTATS -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="m-head" style="padding-top:0">
+        <div class="row center gap-1"><div class="icon-btn"><svg class="svg" style="width:18px"><use href="#i-back"/></svg></div><b style="font-family:'Outfit';color:var(--ink-800)">Électricien · Yaoundé</b></div>
+      </div>
+      <div class="m-pad">
+        <div class="m-search"><svg class="svg" style="width:18px"><use href="#i-search"/></svg> Électricien</div>
+        <div class="row gap-1 wrap" style="margin-top:10px">
+          <span class="chip active" style="padding:.35rem .7rem;font-size:.72rem">★ 4.5+</span>
+          <span class="chip" style="padding:.35rem .7rem;font-size:.72rem">Disponible</span>
+          <span class="chip" style="padding:.35rem .7rem;font-size:.72rem">&lt; 5 km</span>
+          <span class="chip" style="padding:.35rem .7rem;font-size:.72rem">Filtres</span>
+        </div>
+      </div>
+      <div class="scroll" style="margin-top:10px">
+        <div class="m-pad">
+          <small class="muted">42 résultats — triés par pertinence</small>
+          <div class="m-pro" style="margin-top:8px"><img class="ph" src="https://picsum.photos/seed/martin/100"><div class="info"><div class="row between center"><h5>Martin T.</h5><span class="badge gold" style="font-size:.58rem">Top</span></div><div class="meta">Électricité · 2,5 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.72rem">★★★★★</span> 4.6 · <span class="text-blue fw-600" style="font-size:.7rem">9 recos</span></div></div></div>
+          <div class="m-pro"><img class="ph" src="https://picsum.photos/seed/david/100"><div class="info"><div class="row between center"><h5>David K.</h5><span class="badge verified" style="padding:.15rem .35rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta">Électricité · 3,8 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.72rem">★★★★★</span> 4.7</div></div></div>
+          <div class="m-pro"><img class="ph" src="https://picsum.photos/seed/eric/100"><div class="info"><div class="row between center"><h5>Éric T.</h5><span class="badge verified" style="padding:.15rem .35rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta">Électricité · 4,2 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.72rem">★★★★<span class="off">★</span></span> 4.3</div></div></div>
+          <div class="m-pro"><img class="ph" src="https://picsum.photos/seed/paul/100"><div class="info"><div class="row between center"><h5>Paul N.</h5><span class="badge verified" style="padding:.15rem .35rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta">Électricité · 5,0 km</div><div style="margin-top:3px"><span class="stars" style="font-size:.72rem">★★★★★</span> 4.8</div></div></div>
+        </div>
+      </div>
+      <div class="m-sticky-cta"><button class="btn btn-outline btn-block btn-sm"><svg class="svg" style="width:16px"><use href="#i-pin"/></svg> Voir sur la carte</button></div>
+    </div></div>
+    <div class="device-label">3 · Recherche <small>Résultats &amp; filtres (F5)</small></div>
+  </div>
+
+  <!-- 4. PROFIL DÉTAIL -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="scroll">
+        <div class="m-prof-cover ph"><img src="https://picsum.photos/seed/sitecover/600/240" style="width:100%;height:100%;object-fit:cover"><div class="statusbar" style="position:absolute;top:0;left:0;right:0;color:#fff"><span>9:41</span><span>📶 🔋</span></div><div class="icon-btn" style="position:absolute;top:40px;left:14px;width:34px;height:34px"><svg class="svg" style="width:17px"><use href="#i-back"/></svg></div><div class="icon-btn" style="position:absolute;top:40px;right:14px;width:34px;height:34px"><svg class="svg" style="width:17px"><use href="#i-heart"/></svg></div>
+          <img class="m-prof-av ph" src="https://picsum.photos/seed/jeanpaul/180"></div>
+        <div class="m-pad" style="margin-top:48px">
+          <div class="row between center"><div><div class="row center gap-1"><h4 style="font-size:1.1rem">Jean-Paul M.</h4><span class="badge verified" style="padding:.15rem .4rem"><svg class="svg" style="width:11px"><use href="#i-badge"/></svg></span></div><div class="meta" style="font-size:.76rem;color:var(--muted)">Maçonnerie · Yaoundé</div></div><span class="badge dispo">● Dispo</span></div>
+          <div class="row gap-2 mt-2" style="font-size:.78rem">
+            <span><span class="stars" style="font-size:.78rem">★★★★★</span> <b>4.8</b> <span class="muted">(124)</span></span>
+            <span class="muted">·</span><span class="text-blue fw-600">18 recos</span><span class="muted">·</span><span>42 projets</span>
+          </div>
+          <p style="font-size:.82rem;margin-top:10px;color:var(--text)">Maçon professionnel, 18 ans d'expérience en construction et rénovation. Gros œuvre, carrelage et finitions.</p>
+          <div class="m-chips mt-2"><span class="chip" style="font-size:.7rem;padding:.3rem .6rem">Maçonnerie</span><span class="chip" style="font-size:.7rem;padding:.3rem .6rem">Carrelage</span><span class="chip" style="font-size:.7rem;padding:.3rem .6rem">Rénovation</span></div>
+          <div class="m-section-title"><b>Portfolio</b><a>12</a></div>
+          <div class="m-gallery"><img class="ph" src="https://picsum.photos/seed/p1/200"><img class="ph" src="https://picsum.photos/seed/p2/200"><img class="ph" src="https://picsum.photos/seed/p3/200"></div>
+          <div class="m-section-title"><b>Avis récents</b><a>124</a></div>
+          <div class="card card-pad" style="padding:.8rem"><div class="row between"><b style="font-size:.82rem">Marc A.</b><span class="stars" style="font-size:.7rem">★★★★★</span></div><p style="font-size:.76rem;color:var(--muted);margin-top:3px">Excellent travail sur ma terrasse, finitions parfaites !</p></div>
+        </div>
+        <div style="height:12px"></div>
+      </div>
+      <div class="m-sticky-cta">
+        <button class="btn btn-outline btn-sm" style="flex:1"><svg class="svg" style="width:16px"><use href="#i-chat"/></svg> Contacter</button>
+        <button class="btn btn-primary btn-sm" style="flex:1.4"><svg class="svg" style="width:16px"><use href="#i-send"/></svg> Demander un devis</button>
+      </div>
+    </div></div>
+    <div class="device-label">4 · Profil pro <small>Portfolio &amp; avis (F2)</small></div>
+  </div>
+
+  <!-- 5. MESSAGES (LISTE) -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="m-head"><b style="font-family:'Outfit';font-size:1.25rem;color:var(--ink-800)">Messages</b><div class="icon-btn"><svg class="svg" style="width:18px"><use href="#i-search"/></svg></div></div>
+      <div class="m-pad"><div class="row gap-1"><span class="chip active" style="padding:.35rem .8rem;font-size:.74rem">Tous</span><span class="chip" style="padding:.35rem .8rem;font-size:.74rem">Non lus</span><span class="chip" style="padding:.35rem .8rem;font-size:.74rem">Devis</span></div></div>
+      <div class="scroll" style="margin-top:10px">
+        <div class="m-conv"><span class="avatar md sm" style="width:46px;height:46px">MA</span><div class="tx"><div class="row between"><b style="font-size:.86rem">Marc A.</b><small class="muted">10:24</small></div><p>Parfait, jeudi me convient. Vers 9h ?</p></div><span class="m-unread">2</span></div>
+        <div class="m-conv"><span class="avatar md sm" style="width:46px;height:46px">FN</span><div class="tx"><div class="row between"><b style="font-size:.86rem">Fatou N.</b><small class="muted">Hier</small></div><p>Merci pour votre réponse rapide !</p></div></div>
+        <div class="m-conv"><span class="avatar md sm" style="width:46px;height:46px">PE</span><div class="tx"><div class="row between"><b style="font-size:.86rem">Paul E.</b><small class="muted">Lun</small></div><p>Le carrelage est parfait 👍</p></div></div>
+        <div class="m-conv"><span class="avatar md sm" style="width:46px;height:46px">ET</span><div class="tx"><div class="row between"><b style="font-size:.86rem">Éric T.</b><small class="muted">2 j</small></div><p>On collabore sur le chantier ?</p></div></div>
+        <div class="m-conv"><span class="avatar md sm" style="width:46px;height:46px">AM</span><div class="tx"><div class="row between"><b style="font-size:.86rem">Aline M.</b><small class="muted">3 j</small></div><p>Bonjour, êtes-vous disponible ?</p></div></div>
+      </div>
+      <div class="m-nav">
+        <a><svg class="svg" style="width:22px"><use href="#i-home"/></svg>Accueil</a>
+        <a><svg class="svg" style="width:22px"><use href="#i-search"/></svg>Recherche</a>
+        <a class="fab"><svg class="svg" style="width:24px;stroke:#fff"><use href="#i-heart"/></svg></a>
+        <a class="active"><svg class="svg" style="width:22px"><use href="#i-chat"/></svg>Messages</a>
+        <a><svg class="svg" style="width:22px"><use href="#i-user"/></svg>Profil</a>
+      </div>
+    </div></div>
+    <div class="device-label">5 · Messagerie <small>Conversations (F8)</small></div>
+  </div>
+
+  <!-- 6. CONVERSATION -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="m-head" style="padding-top:0;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <div class="row center gap-1"><div class="icon-btn" style="width:34px;height:34px"><svg class="svg" style="width:17px"><use href="#i-back"/></svg></div><span class="avatar sm">MA</span><div><b style="font-size:.9rem;font-family:'Outfit'">Marc A.</b><br><small class="muted" style="font-size:.68rem">En ligne</small></div></div>
+      </div>
+      <div class="m-bubbles">
+        <div class="m-bub in">Bonjour Jean-Paul, j'aimerais un devis pour une terrasse de 25m².<span style="display:block;font-size:.6rem;opacity:.6;margin-top:2px">10:18</span></div>
+        <div class="m-bub in" style="padding:0;overflow:hidden"><img class="ph" src="https://picsum.photos/seed/chantier/300/180" style="width:160px"><div style="padding:.4rem .6rem;font-size:.7rem">📎 plan-terrasse.jpg</div></div>
+        <div class="m-bub out">Bonjour Marc ! Je peux passer estimer jeudi. Tarif : 15 000 FCFA/jour.<span style="display:block;font-size:.6rem;opacity:.7;margin-top:2px">10:22</span></div>
+        <div class="m-bub in">Parfait, jeudi vers 9h ?<span style="display:block;font-size:.6rem;opacity:.6;margin-top:2px">10:24</span></div>
+        <div class="m-bub out">C'est noté ✅<span style="display:block;font-size:.6rem;opacity:.7;margin-top:2px">10:25</span></div>
+      </div>
+      <div class="m-composer"><div class="icon-btn" style="width:34px;height:34px;border:0;background:transparent;color:var(--muted)"><svg class="svg" style="width:20px"><use href="#i-clip"/></svg></div><input placeholder="Message..."><button class="btn btn-primary" style="padding:.55rem;border-radius:50%"><svg class="svg" style="width:18px"><use href="#i-send"/></svg></button></div>
+    </div></div>
+    <div class="device-label">6 · Conversation <small>Devis &amp; pièce jointe</small></div>
+  </div>
+
+  <!-- 7. DASHBOARD PRO -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="m-head"><div class="row center gap-2"><span class="avatar sm" style="background:var(--blue-600);color:#fff">JP</span><div class="hello"><small>Tableau de bord</small><br><b>Jean-Paul M.</b></div></div><div class="icon-btn"><svg class="svg"><use href="#i-bell"/></svg><span class="dot"></span></div></div>
+      <div class="scroll"><div class="m-pad">
+        <div class="card" style="background:linear-gradient(120deg,var(--blue-700),var(--blue-500));color:#fff;border:0;padding:1rem;border-radius:16px">
+          <div class="row between center"><small style="opacity:.85">Abonnement Annuel</small><span class="badge gold" style="font-size:.6rem">Actif</span></div>
+          <div style="font-family:'Outfit';font-weight:700;font-size:1rem;margin-top:4px">Expire le 12/03/2027</div>
+          <div style="background:rgba(255,255,255,.25);height:5px;border-radius:9px;margin-top:8px"><div style="width:72%;height:100%;background:#fff;border-radius:9px"></div></div>
+        </div>
+        <div class="m-stat-grid" style="margin-top:12px">
+          <div class="m-stat"><div class="row center gap-1" style="color:var(--blue-600)"><svg class="svg" style="width:16px"><use href="#i-eye"/></svg><small>Vues</small></div><div class="n">48</div></div>
+          <div class="m-stat"><div class="row center gap-1" style="color:var(--blue-600)"><svg class="svg" style="width:16px"><use href="#i-chat"/></svg><small>Contacts</small></div><div class="n">32</div></div>
+          <div class="m-stat"><div class="row center gap-1" style="color:var(--blue-600)"><svg class="svg" style="width:16px"><use href="#i-check"/></svg><small>Projets</small></div><div class="n">24</div></div>
+          <div class="m-stat"><div class="row center gap-1" style="color:var(--blue-600)"><svg class="svg" style="width:16px"><use href="#i-star"/></svg><small>Note</small></div><div class="n">4.8</div></div>
+        </div>
+        <div class="m-section-title"><b>Demandes récentes</b><a>Tout</a></div>
+        <div class="card card-pad" style="padding:.8rem;margin-bottom:8px"><div class="row between center"><div><b style="font-size:.84rem">Marc A.</b><br><small class="muted" style="font-size:.7rem">Construction maison</small></div><span class="badge dispo" style="font-size:.6rem">Nouveau</span></div></div>
+        <div class="card card-pad" style="padding:.8rem;margin-bottom:8px"><div class="row between center"><div><b style="font-size:.84rem">Fatou N.</b><br><small class="muted" style="font-size:.7rem">Rénovation appart.</small></div><span class="badge pending" style="font-size:.6rem">En cours</span></div></div>
+      </div><div style="height:12px"></div></div>
+      <div class="m-nav">
+        <a class="active"><svg class="svg" style="width:22px"><use href="#i-grid"/></svg>Bord</a>
+        <a><svg class="svg" style="width:22px"><use href="#i-chat"/></svg>Demandes</a>
+        <a class="fab"><svg class="svg" style="width:24px;stroke:#fff"><use href="#i-star"/></svg></a>
+        <a><svg class="svg" style="width:22px"><use href="#i-eye"/></svg>Stats</a>
+        <a><svg class="svg" style="width:22px"><use href="#i-user"/></svg>Profil</a>
+      </div>
+    </div></div>
+    <div class="device-label">7 · Tableau de bord <small>Espace pro (F13)</small></div>
+  </div>
+
+  <!-- 8. ABONNEMENT / PAIEMENT -->
+  <div class="device-col">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+      <div class="m-head" style="padding-top:0"><div class="row center gap-1"><div class="icon-btn" style="width:34px;height:34px"><svg class="svg" style="width:17px"><use href="#i-back"/></svg></div><b style="font-family:'Outfit';color:var(--ink-800)">Abonnement</b></div></div>
+      <div class="scroll"><div class="m-pad">
+        <p class="muted" style="font-size:.8rem">Activez votre profil pour apparaître dans la recherche.</p>
+        <div class="m-plan"><div class="row between center"><div><b style="font-family:'Outfit'">Mensuel</b><div class="amt">5 000 <small class="muted" style="font-size:.8rem;font-weight:400">FCFA</small></div></div><div class="chip" style="font-size:.7rem">Choisir</div></div></div>
+        <div class="m-plan pop"><div class="row between center"><div><div class="row center gap-1"><b style="font-family:'Outfit'">Trimestriel</b><span class="badge" style="font-size:.58rem">-10%</span></div><div class="amt">13 500 <small class="muted" style="font-size:.8rem;font-weight:400">FCFA</small></div><small class="muted" style="font-size:.7rem">+ Badge Vérifié</small></div><div class="chip active" style="font-size:.7rem">✓</div></div></div>
+        <div class="m-plan"><div class="row between center"><div><div class="row center gap-1"><b style="font-family:'Outfit'">Annuel</b><span class="badge gold" style="font-size:.58rem">-25%</span></div><div class="amt">45 000 <small class="muted" style="font-size:.8rem;font-weight:400">FCFA</small></div><small class="muted" style="font-size:.7rem">+ Mise en avant</small></div><div class="chip" style="font-size:.7rem">Choisir</div></div></div>
+        <div class="m-section-title"><b style="font-size:.9rem">Mode de paiement</b></div>
+        <div class="pay-opt"><span class="pay-logo" style="background:#ff6600">OM</span> Orange Money <span style="margin-left:auto"><svg class="svg" style="width:18px;color:var(--blue-600)"><use href="#i-check"/></svg></span></div>
+        <div class="pay-opt"><span class="pay-logo" style="background:#ffcc00;color:#000">MTN</span> MTN Mobile Money</div>
+      </div></div>
+      <div class="m-sticky-cta"><button class="btn btn-primary btn-block">Payer 13 500 FCFA</button></div>
+    </div></div>
+    <div class="device-label">8 · Abonnement <small>Mobile Money (F12)</small></div>
+  </div>
+
+</div>
+
+<div style="text-align:center;padding:0 24px 60px;color:#64748b;font-size:.82rem">
+  Maquette mobile BTP BuildConnect V2 · Flutter (iOS &amp; Android) · Identité bleue fidèle à la maquette d'origine
+</div>
+
+</body>
+</html>

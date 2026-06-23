@@ -1,0 +1,167 @@
+/* ============================================================
+   BTP BuildConnect — Design System (V2)
+   Identité : Bleu professionnel (fidèle à la maquette JPEG)
+   Fonts : Outfit (titres) + Inter (texte)
+   ============================================================ */
+
+:root {
+  /* — Couleurs de marque — */
+  --blue-700: #1D4ED8;
+  --blue-600: #2563EB;   /* PRIMAIRE */
+  --blue-500: #3B82F6;
+  --blue-100: #DBEAFE;
+  --blue-50:  #EFF6FF;
+
+  /* — Neutres — */
+  --ink:      #0F172A;   /* slate 900 — sections sombres */
+  --ink-800:  #1E293B;   /* titres */
+  --text:     #475569;   /* texte courant */
+  --muted:    #94A3B8;   /* texte secondaire */
+  --line:     #E2E8F0;   /* bordures */
+  --bg:       #F8FAFC;   /* fond app */
+  --card:     #FFFFFF;
+
+  /* — Sémantique — */
+  --success:  #16A34A;
+  --success-bg:#DCFCE7;
+  --warning:  #F59E0B;
+  --warning-bg:#FEF3C7;
+  --danger:   #EF4444;
+  --danger-bg:#FEE2E2;
+  --star:     #FBBF24;
+
+  /* — Élévation — */
+  --sh-sm: 0 1px 2px rgba(15,23,42,.06);
+  --sh-md: 0 4px 12px rgba(15,23,42,.08);
+  --sh-lg: 0 12px 32px rgba(15,23,42,.12);
+  --sh-xl: 0 24px 56px rgba(37,99,235,.18);
+
+  /* — Rayons — */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+h1,h2,h3,h4,h5 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  color: var(--ink-800);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+small { font-size: .8rem; }
+
+/* ============ Boutons ============ */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: 600 .92rem/1 'Inter', sans-serif;
+  padding: .8rem 1.4rem; border-radius: var(--r-pill);
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--blue-600); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,.28); }
+.btn-primary:hover { background: var(--blue-700); }
+.btn-ghost { background: var(--blue-50); color: var(--blue-700); }
+.btn-ghost:hover { background: var(--blue-100); }
+.btn-outline { background: #fff; color: var(--ink-800); border-color: var(--line); }
+.btn-outline:hover { border-color: var(--blue-500); color: var(--blue-700); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-block { width: 100%; justify-content: center; }
+.btn-sm { padding: .55rem 1rem; font-size: .82rem; }
+.btn-lg { padding: 1rem 1.8rem; font-size: 1rem; }
+
+/* ============ Badges / chips ============ */
+.badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .72rem; font-weight: 600; padding: .3rem .65rem;
+  border-radius: var(--r-pill); background: var(--blue-50); color: var(--blue-700);
+}
+.badge.verified { background: var(--success-bg); color: var(--success); }
+.badge.dispo    { background: var(--success-bg); color: var(--success); }
+.badge.occupe   { background: var(--warning-bg); color: #b45309; }
+.badge.indispo  { background: var(--danger-bg);  color: #b91c1c; }
+.badge.gold     { background: linear-gradient(135deg,#FDE68A,#F59E0B); color:#7c2d12; }
+.badge.pending  { background: var(--warning-bg); color: #b45309; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .82rem; font-weight: 500; padding: .5rem .9rem;
+  border-radius: var(--r-pill); border: 1px solid var(--line);
+  background: #fff; color: var(--text); cursor: pointer; transition: .15s;
+}
+.chip:hover { border-color: var(--blue-400); }
+.chip.active { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+
+/* ============ Cartes ============ */
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--sh-sm);
+}
+.card-pad { padding: 1.4rem; }
+
+/* ============ Avatars ============ */
+.avatar {
+  border-radius: 50%; object-fit: cover; background: var(--blue-100);
+  display: grid; place-items: center; color: var(--blue-700);
+  font-weight: 700; flex: none; overflow: hidden;
+}
+.avatar.sm { width: 40px; height: 40px; font-size: .85rem; }
+.avatar.md { width: 56px; height: 56px; font-size: 1rem; }
+.avatar.lg { width: 88px; height: 88px; font-size: 1.5rem; }
+
+/* ============ Étoiles ============ */
+.stars { display: inline-flex; gap: 1px; color: var(--star); font-size: .95rem; letter-spacing: 1px; }
+.stars .off { color: #E2E8F0; }
+
+/* ============ Champs ============ */
+.field { display: flex; flex-direction: column; gap: .4rem; }
+.field label { font-size: .82rem; font-weight: 600; color: var(--ink-800); }
+.input, .select, .textarea {
+  font: 400 .92rem 'Inter', sans-serif; color: var(--ink-800);
+  padding: .8rem 1rem; border: 1px solid var(--line);
+  border-radius: var(--r-md); background: #fff; width: 100%;
+  transition: .15s; outline: none;
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--blue-500); box-shadow: 0 0 0 4px var(--blue-50);
+}
+.input-icon { position: relative; }
+.input-icon .ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.input-icon .input { padding-left: 42px; }
+
+/* ============ Utilitaires ============ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.row { display: flex; }
+.col { display: flex; flex-direction: column; }
+.gap-1{gap:.5rem}.gap-2{gap:1rem}.gap-3{gap:1.5rem}.gap-4{gap:2rem}
+.center { align-items: center; }
+.between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.grid { display: grid; }
+.muted { color: var(--muted); }
+.text-blue { color: var(--blue-600); }
+.fw-600{font-weight:600}.fw-700{font-weight:700}
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}.mt-4{margin-top:2rem}
+.svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sec-title { font-size: 1.9rem; }
+.eyebrow { color: var(--blue-600); font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* media placeholder gradient (fallback si pas d'image) */
+.ph { background: linear-gradient(135deg, var(--blue-100), #c7d2fe); }
